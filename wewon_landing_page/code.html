@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeWon — Anonymous Peer-to-Peer Problem-Solving</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-paper-off-white': '#FAF8F5',
+        'card-surface': '#FFFFFF',
+        'warm-stone-border': '#E8E4DC',
+        'deep-soft-charcoal': '#242926',
+        'muted-slate-gray': '#5E6862',
+        'muted-sage-green': '#4F7A65',
+        'muted-sage-tint': '#EEF4F0',
+        'warm-sunrise-gold': '#E69F45',
+        'warm-sunrise-tint': '#FDF6EB',
+        'muted-terracotta': '#C95D4E',
+        'muted-terracotta-tint': '#FFEDEA',
+        'primary': '#4F7A65',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF4F0',
+        'on-primary-container': '#244F3C',
+        'primary-hover': '#3C6753',
+        'secondary': '#E69F45',
+        'on-secondary': '#242926',
+        'secondary-container': '#FDF6EB',
+        'on-secondary-container': '#663E00',
+        'secondary-hover': '#C5832B',
+        'surface': '#FAF8F5',
+        'on-surface': '#242926',
+        'surface-container': '#F2F0ED',
+        'surface-container-lowest': '#FFFFFF',
+        'on-surface-variant': '#5E6862',
+        'outline': '#C8C6C4',
+        'outline-variant': '#E8E4DC',
+        'error': '#A03F32',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#621109',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Lora"', 'sans-serif'],
+        'headline': ['"Lora"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Top Navigation Bar -->
+    <header class="w-full border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <!-- Left: Brand Wordmark + Minimalist Intertwined-Leaf Icon -->
+        <a href="#" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-primary shrink-0">
+            <path d="M5 17C5 10.5 9.5 6 16 6C16 12.5 11.5 17 5 17Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M19 19C19 13.5 15.5 9.5 10 9.5C10 15 13.5 19 19 19Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M5 17L11 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">WeWon</span>
+        </a>
+
+        <!-- Center: Navigation Links -->
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#how-it-works" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+            <span data-design-text-token="body-md">How It Works</span>
+          </a>
+          <a href="#two-roles" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+            <span data-design-text-token="body-md">Two Roles</span>
+          </a>
+          <a href="#safety-privacy" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+            <span data-design-text-token="body-md">Safety &amp; Privacy</span>
+          </a>
+        </nav>
+
+        <!-- Right: Log In + Start Anonymously CTA -->
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-tertiary -->
+          <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center rounded-full px-gutter-md py-gutter-sm text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Log In</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Start Anonymously</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+
+      <!-- 2. Hero Section -->
+      <section class="max-w-5xl mx-auto px-gutter-lg pt-section pb-section flex flex-col items-center text-center gap-gutter-lg">
+        <!-- Soft Sage Tint Pill Badge -->
+        <span class="inline-flex items-center gap-gutter-sm rounded-full bg-primary-container border border-outline-variant text-on-primary-container px-gutter-md py-gutter-xs">
+          <i data-lucide="shield-check" class="w-4 h-4 stroke-[1.5] text-primary" aria-hidden="true"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md">100% Anonymous • No Time Limits • Peer Support</span>
+        </span>
+
+        <!-- Large Lora Serif Headline & Subheadline -->
+        <div class="flex flex-col items-center gap-gutter-md max-w-3xl">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface text-balance">You don&#39;t have to carry it alone.</h1>
+
+          <!-- COMPONENT: typography-body -->
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-2xl text-pretty">Share what&#39;s weighing on you, pair up in a private room, turn struggles into small checklist steps, and celebrate when you both win.</p>
+        </div>
+
+        <!-- Side-by-Side CTAs -->
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Share a Struggle</span>
+          </button>
+
+          <!-- COMPONENT: button-tertiary -->
+          <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Browse Open Board</span>
+          </button>
+        </div>
+
+        <!-- Sleek Floating UI Preview Card -->
+        <div class="w-full max-w-2xl pt-gutter-md">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-md text-left">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+              <div class="flex items-center gap-gutter-md">
+                <!-- Overlapping Abstract Geometric Avatars -->
+                <div class="flex items-center -space-x-2">
+                  <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Anonymous peer Quiet Cedar geometric avatar" class="w-9 h-9 rounded-full overflow-hidden border border-outline-variant bg-primary-container shrink-0 flex items-center justify-center">
+                    <svg viewBox="0 0 36 36" class="w-full h-full" aria-hidden="true">
+                      <rect width="36" height="36" fill="#EEF4F0"></rect>
+                      <circle cx="14" cy="14" r="9" fill="#4F7A65" opacity="0.85"></circle>
+                      <circle cx="24" cy="23" r="7" fill="#E69F45" opacity="0.75"></circle>
+                    </svg>
+                  </div>
+                  <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Anonymous peer Warm Finch geometric avatar" class="w-9 h-9 rounded-full overflow-hidden border border-outline-variant bg-secondary-container shrink-0 flex items-center justify-center">
+                    <svg viewBox="0 0 36 36" class="w-full h-full" aria-hidden="true">
+                      <rect width="36" height="36" fill="#FDF6EB"></rect>
+                      <path d="M6 28 L18 8 L30 28 Z" fill="#E69F45" opacity="0.85"></path>
+                      <circle cx="24" cy="13" r="5" fill="#4F7A65" opacity="0.8"></circle>
+                    </svg>
+                  </div>
+                </div>
+                <div class="flex flex-col">
+                  <h2 data-design-text-token="headline-sm" class="font-body text-headline-sm text-on-surface">Shared Room • Quiet Cedar &amp; Warm Finch</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Topic: Setting gentle boundaries at work</p>
+                </div>
+              </div>
+
+              <!-- Glowing Sunrise Gold "We Won" Progress Pill at 100% -->
+              <span class="inline-flex items-center gap-gutter-xs rounded-full bg-secondary text-on-secondary px-gutter-md py-gutter-xs ring-4 ring-secondary-container">
+                <i data-lucide="sun" class="w-4 h-4 stroke-[1.5]" aria-hidden="true"></i>
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">We Won • 100%</span>
+              </span>
+            </header>
+
+            <!-- Miniature Shared Checklist with 3 Checked-Off Items -->
+            <ul class="flex flex-col gap-gutter-sm" aria-label="Shared checklist preview">
+              <li class="flex items-center gap-gutter-md rounded-lg bg-primary-container px-gutter-md py-gutter-sm">
+                <span class="w-5 h-5 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                  <i data-lucide="check" class="w-3.5 h-3.5 stroke-[2]" aria-hidden="true"></i>
+                </span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container line-through">Name the one evening meeting you want to move</span>
+              </li>
+              <li class="flex items-center gap-gutter-md rounded-lg bg-primary-container px-gutter-md py-gutter-sm">
+                <span class="w-5 h-5 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                  <i data-lucide="check" class="w-3.5 h-3.5 stroke-[2]" aria-hidden="true"></i>
+                </span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container line-through">Draft a two-sentence note to your manager</span>
+              </li>
+              <li class="flex items-center gap-gutter-md rounded-lg bg-primary-container px-gutter-md py-gutter-sm">
+                <span class="w-5 h-5 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                  <i data-lucide="check" class="w-3.5 h-3.5 stroke-[2]" aria-hidden="true"></i>
+                </span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container line-through">Step away for a quiet cup of tea after hitting send</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. "Choose How You Show Up" Section -->
+      <section id="two-roles" class="max-w-5xl mx-auto px-gutter-lg py-section">
+        <div class="flex flex-col items-center text-center gap-gutter-sm mb-gutter-xl">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Choose How You Show Up</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-xl text-pretty">Switch roles anytime depending on what kind of week you&#39;re having.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Card 1: Healer Mode -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col items-start gap-gutter-md">
+              <span class="inline-flex items-center gap-gutter-xs rounded-full bg-primary-container border border-outline-variant text-on-primary-container px-gutter-md py-gutter-xs">
+                <i data-lucide="sprout" class="w-4 h-4 stroke-[1.5] text-primary" aria-hidden="true"></i>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Healer Mode</span>
+              </span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Be a Healer</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Listen without judgment, suggest practical micro-steps, and guide someone through a tough week.</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Ally Mode -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col items-start gap-gutter-md">
+              <span class="inline-flex items-center gap-gutter-xs rounded-full bg-secondary-container border border-outline-variant text-on-secondary-container px-gutter-md py-gutter-xs">
+                <i data-lucide="sun" class="w-4 h-4 stroke-[1.5]" aria-hidden="true"></i>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Ally Mode</span>
+              </span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Join as an Ally</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Equal vulnerability. Both of you share your challenges, trade ideas, and clear your lists side by side.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. "How It Works" Section -->
+      <section id="how-it-works" class="max-w-5xl mx-auto px-gutter-lg py-section">
+        <div class="flex flex-col items-center text-center gap-gutter-sm mb-gutter-xl">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">How It Works</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Step 01 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-md">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface-variant tabular-nums">01</span>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">Post an anonymous headline (details stay private).</p>
+          </article>
+
+          <!-- Step 02 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-md">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface-variant tabular-nums">02</span>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">Break the problem into small, doable steps together.</p>
+          </article>
+
+          <!-- Step 03 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-md">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface-variant tabular-nums">03</span>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">Clear both checklists to unlock your shared &#34;We Won&#34; moment.</p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 5. Footer -->
+    <footer id="safety-privacy" class="w-full border-t border-outline-variant bg-surface">
+      <div class="max-w-5xl mx-auto px-gutter-lg py-gutter-xl flex flex-col items-center gap-gutter-lg text-center">
+        <div class="flex flex-wrap items-center justify-center gap-gutter-lg">
+          <a href="#how-it-works" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="body-sm">How It Works</span>
+          </a>
+          <a href="#two-roles" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="body-sm">Two Roles</span>
+          </a>
+          <a href="#safety-privacy" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="body-sm">Safety &amp; Privacy</span>
+          </a>
+          <a href="#guidelines" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="body-sm">Community Guidelines</span>
+          </a>
+        </div>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant max-w-xl text-pretty">WeWon is a peer-to-peer support community, not a substitute for professional medical or mental health care.</p>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

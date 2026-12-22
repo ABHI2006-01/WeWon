@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collaborative Room — WeWon</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-paper-off-white': '#FAF8F5',
+        'card-surface': '#FFFFFF',
+        'warm-stone-border': '#E8E4DC',
+        'deep-soft-charcoal': '#242926',
+        'muted-slate-gray': '#5E6862',
+        'muted-sage-green': '#4F7A65',
+        'muted-sage-tint': '#EEF4F0',
+        'warm-sunrise-gold': '#E69F45',
+        'warm-sunrise-tint': '#FDF6EB',
+        'muted-terracotta': '#C95D4E',
+        'muted-terracotta-tint': '#FFEDEA',
+        'primary': '#4F7A65',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF4F0',
+        'on-primary-container': '#244F3C',
+        'primary-hover': '#3C6753',
+        'secondary': '#E69F45',
+        'on-secondary': '#242926',
+        'secondary-container': '#FDF6EB',
+        'on-secondary-container': '#663E00',
+        'secondary-hover': '#C5832B',
+        'surface': '#FAF8F5',
+        'on-surface': '#242926',
+        'surface-container': '#F2F0ED',
+        'surface-container-lowest': '#FFFFFF',
+        'on-surface-variant': '#5E6862',
+        'outline': '#C8C6C4',
+        'outline-variant': '#E8E4DC',
+        'error': '#A03F32',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#621109',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Lora"', 'sans-serif'],
+        'headline': ['"Lora"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Room Header Bar -->
+    <header class="w-full bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-md">
+        <!-- Left: Back Arrow + Partner Avatar + Name + Ally Mode Pill -->
+        <div class="lg:col-span-4 flex items-center gap-gutter-sm min-w-0">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to Open Board" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+            <i data-lucide="arrow-left" class="w-4 h-4 stroke-[1.5]" aria-hidden="true"></i>
+          </button>
+
+          <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="CalmCedar19 geometric avatar" class="w-9 h-9 rounded-full overflow-hidden border border-outline-variant bg-secondary-container shrink-0">
+            <svg viewBox="0 0 36 36" class="w-full h-full" aria-hidden="true">
+              <rect width="36" height="36" fill="#FDF6EB"></rect>
+              <path d="M7 29 L18 8 L29 29 Z" fill="#E69F45" opacity="0.85"></path>
+              <circle cx="25" cy="12" r="5" fill="#4F7A65" opacity="0.8"></circle>
+            </svg>
+          </div>
+
+          <span data-design-text-token="headline-sm" class="font-body text-headline-sm text-on-surface truncate">CalmCedar19</span>
+
+          <span class="shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-secondary-container border border-outline-variant text-on-secondary-container px-gutter-sm py-gutter-xs">
+            <i data-lucide="sun" class="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Ally Mode</span>
+          </span>
+        </div>
+
+        <!-- Center: Shared Progress Bar (75% -> 6 of 8 shared steps completed) -->
+        <div class="lg:col-span-5 flex flex-col items-center gap-gutter-xs w-full">
+          <div class="w-full max-w-md flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">6 of 8 shared steps completed</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">75%</span>
+          </div>
+          <div role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Shared action plan progress" class="w-full max-w-md h-2.5 rounded-full bg-surface-container border border-outline-variant overflow-hidden">
+            <div class="h-full w-3/4 rounded-full bg-gradient-to-r from-primary to-secondary"></div>
+          </div>
+        </div>
+
+        <!-- Right: Crisis Help + 3-dot Menu -->
+        <div class="lg:col-span-3 flex items-center justify-end gap-gutter-sm relative">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <i data-lucide="life-buoy" class="w-4 h-4 stroke-[1.5] text-primary" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Crisis Help</span>
+          </button>
+
+          <button id="room-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Room options" aria-expanded="false" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <i data-lucide="more-horizontal" class="w-4 h-4 stroke-[1.5]" aria-hidden="true"></i>
+          </button>
+
+          <div id="room-menu-dropdown" hidden role="menu" class="absolute right-0 top-11 z-20 w-44 rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-xs flex flex-col gap-gutter-xs">
+            <button type="button" role="menuitem" class="w-full text-left rounded-lg px-gutter-sm py-gutter-xs text-body-sm text-on-surface hover:bg-surface-container">Send gentle nudge</button>
+            <button type="button" role="menuitem" class="w-full text-left rounded-lg px-gutter-sm py-gutter-xs text-body-sm text-muted-terracotta hover:bg-error-container">Report concern</button>
+            <button type="button" role="menuitem" class="w-full text-left rounded-lg px-gutter-sm py-gutter-xs text-body-sm text-on-surface-variant hover:bg-surface-container">Leave room</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Split-Screen Workspace (55% Async Chat | 45% Shared Action Checklist) -->
+    <main class="flex-1 max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-[11fr_9fr] items-stretch">
+
+      <!-- 2. Left Pane (55% width — Async Chat) -->
+      <section aria-label="Async peer chat" class="bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-lg gap-gutter-lg">
+
+        <div class="flex flex-col gap-gutter-lg">
+          <!-- Collapsible Soft-Stone Pinned Summary Card ("Shared Context") -->
+          <div class="rounded-xl bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <button id="context-toggle" type="button" aria-expanded="true" class="w-full flex items-center justify-between gap-gutter-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+              <span class="inline-flex items-center gap-gutter-xs">
+                <i data-lucide="pin" class="w-4 h-4 stroke-[1.5] text-primary" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Shared Context</span>
+              </span>
+              <i id="context-chevron" data-lucide="chevron-up" class="w-4 h-4 stroke-[1.5] text-on-surface-variant" aria-hidden="true"></i>
+            </button>
+
+            <div id="context-body" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md pt-gutter-xs border-t border-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container">QuietRiver42 (You)</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface text-pretty">Putting off my quarterly reflection and feeling overwhelmed by where to start</p>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary-container">CalmCedar19</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface text-pretty">Stuck procrastinating on my final year project and spiraling every night</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Message Thread (4 warm, realistic supportive messages) -->
+          <div class="flex flex-col gap-gutter-md" aria-label="Conversation history">
+            <!-- Message 1: Partner (CalmCedar19) -->
+            <div class="flex flex-col items-start gap-gutter-xs max-w-lg">
+              <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl px-gutter-md py-gutter-sm">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Hey QuietRiver42—glad we paired up. Honestly, just opening this room feels like a relief. When a big report feels too heavy, breaking it into tiny 15-minute blocks is the only thing that gets me moving.</p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant px-gutter-xs tabular-nums">CalmCedar19 • 10:14 AM</span>
+            </div>
+
+            <!-- Message 2: User (QuietRiver42) -->
+            <div class="flex flex-col items-end gap-gutter-xs self-end max-w-lg">
+              <div class="bg-primary-container border border-outline-variant rounded-2xl px-gutter-md py-gutter-sm">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container text-pretty">Same here. I kept staring at a blank page for two hours last night. A 15-minute block sounds way less intimidating—maybe just outlining three bullet points first?</p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant px-gutter-xs tabular-nums">You • 10:18 AM • Read</span>
+            </div>
+
+            <!-- Message 3: Partner (CalmCedar19) -->
+            <div class="flex flex-col items-start gap-gutter-xs max-w-lg">
+              <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl px-gutter-md py-gutter-sm">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Yes, three bullet points is perfect. I just finished my own 15-minute intro pass and took a quick walk without my phone. Want to try one 25-minute timer next, then check back in?</p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant px-gutter-xs tabular-nums">CalmCedar19 • 10:42 AM</span>
+            </div>
+
+            <!-- Message 4: User (QuietRiver42) -->
+            <div class="flex flex-col items-end gap-gutter-xs self-end max-w-lg">
+              <div class="bg-primary-container border border-outline-variant rounded-2xl px-gutter-md py-gutter-sm">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container text-pretty">Let&#39;s do it. Also saw your suggestion about putting my phone in another room tonight—that&#39;s going to help a lot once I wrap up this block.</p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant px-gutter-xs tabular-nums">You • 10:45 AM • Read</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Composer -->
+        <form class="pt-gutter-md border-t border-outline-variant flex items-center gap-gutter-sm" onsubmit="return false;">
+          <input type="text" aria-label="Write a supportive message" placeholder="Write a supportive message..." class="flex-1 rounded-xl bg-surface border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-md py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-secondary-container hover:text-on-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">+ Suggest Step</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="submit" aria-label="Send message" class="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-lowest">
+            <i data-lucide="send" class="w-4 h-4 stroke-[1.5]" aria-hidden="true"></i>
+          </button>
+        </form>
+      </section>
+
+      <!-- 3. Right Pane (45% width — Shared Action Checklist on #FAF8F5) -->
+      <aside aria-label="Shared action checklist" class="bg-surface flex flex-col justify-between p-gutter-lg gap-gutter-lg">
+
+        <div class="flex flex-col gap-gutter-lg">
+          <!-- Header -->
+          <div class="flex items-center justify-between gap-gutter-md">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Our Action Plan</h1>
+          </div>
+
+          <!-- Section 1: My Steps (3/4) -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">My Steps</h2>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">3/4</span>
+            </div>
+
+            <ul class="flex flex-col gap-gutter-sm">
+              <!-- Completed Item 1 -->
+              <li class="flex items-center gap-gutter-md rounded-xl bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm">
+                <span class="w-5 h-5 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                  <i data-lucide="check" class="w-3.5 h-3.5 stroke-[2]" aria-hidden="true"></i>
+                </span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-through">Outline 3 main sections of the report</span>
+              </li>
+
+              <!-- Completed Item 2 -->
+              <li class="flex items-center gap-gutter-md rounded-xl bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm">
+                <span class="w-5 h-5 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                  <i data-lucide="check" class="w-3.5 h-3.5 stroke-[2]" aria-hidden="true"></i>
+                </span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-through">Take a 15-minute phone-free walk</span>
+              </li>
+
+              <!-- Completed Item 3 -->
+              <li class="flex items-center gap-gutter-md rounded-xl bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm">
+                <span class="w-5 h-5 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                  <i data-lucide="check" class="w-3.5 h-3.5 stroke-[2]" aria-hidden="true"></i>
+                </span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-through">Clear desk and fill a glass of water</span>
+              </li>
+
+              <!-- Active Unchecked Item -->
+              <li class="flex items-center gap-gutter-md rounded-xl bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm">
+                <button type="button" aria-label="Mark &#39;Work for 25 minutes with a timer&#39; complete" class="w-5 h-5 rounded-full border-2 border-primary bg-surface-container-lowest inline-flex items-center justify-center shrink-0 hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"></button>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Work for 25 minutes with a timer</span>
+              </li>
+            </ul>
+
+            <!-- Highlighted Suggestion Card (dashed soft gold border) -->
+            <div class="rounded-xl border-2 border-dashed border-secondary bg-secondary-container p-gutter-md flex flex-col gap-gutter-sm">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-secondary-container text-pretty">
+                <span class="font-semibold">Suggested by CalmCedar19:</span> Put phone in another room before 11 PM
+              </p>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Accept</span>
+                </button>
+                <button type="button" class="inline-flex items-center justify-center rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Dismiss</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline "+ Add a micro-step..." input field -->
+            <div class="flex items-center gap-gutter-sm">
+              <input type="text" aria-label="Add a micro-step" placeholder="+ Add a micro-step..." class="w-full rounded-xl bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+            </div>
+          </div>
+
+          <!-- Section 2: CalmCedar19's Steps (3/4) -->
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">CalmCedar19&#39;s Steps</h2>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">3/4</span>
+            </div>
+
+            <ul class="flex flex-col gap-gutter-sm">
+              <li class="flex items-center gap-gutter-md rounded-xl bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm">
+                <span class="w-5 h-5 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                  <i data-lucide="check" class="w-3.5 h-3.5 stroke-[2]" aria-hidden="true"></i>
+                </span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-through">Open thesis folder and rename draft v2</span>
+              </li>
+              <li class="flex items-center gap-gutter-md rounded-xl bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm">
+                <span class="w-5 h-5 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                  <i data-lucide="check" class="w-3.5 h-3.5 stroke-[2]" aria-hidden="true"></i>
+                </span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-through">Draft 15-minute rough intro paragraph</span>
+              </li>
+              <li class="flex items-center gap-gutter-md rounded-xl bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm">
+                <span class="w-5 h-5 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                  <i data-lucide="check" class="w-3.5 h-3.5 stroke-[2]" aria-hidden="true"></i>
+                </span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-through">Step outside for 10 minutes of fresh air</span>
+              </li>
+              <li class="flex items-center gap-gutter-md rounded-xl bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm">
+                <span class="w-5 h-5 rounded-full border-2 border-outline bg-surface-container-lowest shrink-0" aria-hidden="true"></span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Email two citations to advisor before 5 PM</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Sticky Action Footer -->
+        <div class="pt-gutter-md border-t border-outline-variant">
+          <button type="button" disabled class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant px-gutter-lg py-gutter-sm cursor-not-allowed">
+            <i data-lucide="sun" class="w-4 h-4 stroke-[1.5]" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Complete remaining 2 steps to unlock &#39;We Won&#39;</span>
+          </button>
+        </div>
+
+      </aside>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const menuBtn = document.getElementById('room-menu-btn');
+      const menuDropdown = document.getElementById('room-menu-dropdown');
+      if (menuBtn && menuDropdown) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = menuDropdown.hidden;
+          menuDropdown.hidden = !isHidden;
+          menuBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      const contextToggle = document.getElementById('context-toggle');
+      const contextBody = document.getElementById('context-body');
+      const contextChevron = document.getElementById('context-chevron');
+      if (contextToggle && contextBody && contextChevron) {
+        contextToggle.addEventListener('click', () => {
+          const isHidden = contextBody.hidden;
+          contextBody.hidden = !isHidden;
+          contextToggle.setAttribute('aria-expanded', String(isHidden));
+          contextChevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

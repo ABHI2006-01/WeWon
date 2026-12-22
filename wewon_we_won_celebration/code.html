@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>We Won Celebration — WeWon</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-paper-off-white': '#FAF8F5',
+        'card-surface': '#FFFFFF',
+        'warm-stone-border': '#E8E4DC',
+        'deep-soft-charcoal': '#242926',
+        'muted-slate-gray': '#5E6862',
+        'muted-sage-green': '#4F7A65',
+        'muted-sage-tint': '#EEF4F0',
+        'warm-sunrise-gold': '#E69F45',
+        'warm-sunrise-tint': '#FDF6EB',
+        'muted-terracotta': '#C95D4E',
+        'muted-terracotta-tint': '#FFEDEA',
+        'primary': '#4F7A65',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF4F0',
+        'on-primary-container': '#244F3C',
+        'primary-hover': '#3C6753',
+        'secondary': '#E69F45',
+        'on-secondary': '#242926',
+        'secondary-container': '#FDF6EB',
+        'on-secondary-container': '#663E00',
+        'secondary-hover': '#C5832B',
+        'surface': '#FAF8F5',
+        'on-surface': '#242926',
+        'surface-container': '#F2F0ED',
+        'surface-container-lowest': '#FFFFFF',
+        'on-surface-variant': '#5E6862',
+        'outline': '#C8C6C4',
+        'outline-variant': '#E8E4DC',
+        'error': '#A03F32',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#621109',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Lora"', 'sans-serif'],
+        'headline': ['"Lora"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] relative flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Background: Softly Dimmed & Blurred View of WeWon Collaborative Room at 100% Sunrise Gold -->
+    <div aria-hidden="true" class="min-h-[1024px] flex flex-col blur-sm select-none pointer-events-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="w-full bg-surface-container-lowest border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md grid grid-cols-12 items-center gap-gutter-md">
+          <div class="col-span-4 flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded-full border border-outline-variant bg-surface-container-lowest inline-flex items-center justify-center">
+              <i data-lucide="arrow-left" class="w-4 h-4 stroke-[1.5]"></i>
+            </span>
+            <div class="w-9 h-9 rounded-full overflow-hidden border border-outline-variant bg-secondary-container">
+              <svg viewBox="0 0 36 36" class="w-full h-full">
+                <rect width="36" height="36" fill="#FDF6EB"></rect>
+                <path d="M7 29 L18 8 L29 29 Z" fill="#E69F45" opacity="0.85"></path>
+                <circle cx="25" cy="12" r="5" fill="#4F7A65" opacity="0.8"></circle>
+              </svg>
+            </div>
+            <span class="font-body text-headline-sm text-on-surface">CalmCedar19</span>
+            <span class="rounded-full bg-secondary-container border border-outline-variant text-on-secondary-container px-gutter-sm py-gutter-xs text-label-sm">Ally Mode</span>
+          </div>
+
+          <div class="col-span-5 flex flex-col items-center gap-gutter-xs">
+            <div class="w-full max-w-md flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant tabular-nums">8 of 8 shared steps completed</span>
+              <span class="font-label text-label-md text-on-secondary-container tabular-nums">100%</span>
+            </div>
+            <div class="w-full max-w-md h-2.5 rounded-full bg-secondary-container border border-secondary overflow-hidden">
+              <div class="h-full w-full rounded-full bg-secondary"></div>
+            </div>
+          </div>
+
+          <div class="col-span-3 flex items-center justify-end gap-gutter-sm">
+            <span class="rounded-full border border-outline-variant px-gutter-md py-gutter-xs text-label-md text-on-surface-variant">Crisis Help</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="flex-1 max-w-7xl w-full mx-auto grid grid-cols-[11fr_9fr]">
+        <div class="bg-surface-container-lowest border-r border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="rounded-xl bg-surface-container border border-outline-variant p-gutter-md h-24"></div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-md max-w-md h-20"></div>
+          <div class="bg-primary-container border border-outline-variant rounded-2xl p-gutter-md max-w-md self-end h-20"></div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-md max-w-md h-20"></div>
+        </div>
+        <div class="bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="font-headline text-headline-md text-on-surface">Our Action Plan</div>
+          <div class="rounded-xl bg-surface-container-lowest border border-outline-variant h-12"></div>
+          <div class="rounded-xl bg-surface-container-lowest border border-outline-variant h-12"></div>
+          <div class="rounded-xl bg-surface-container-lowest border border-outline-variant h-12"></div>
+          <div class="rounded-xl bg-surface-container-lowest border border-outline-variant h-12"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Backdrop -->
+    <div class="fixed inset-0 z-30 bg-on-surface/35 backdrop-blur-sm flex items-center justify-center p-gutter-lg">
+
+      <!-- 1. Modal Container (Centered white rounded-3xl card, max-w-lg) -->
+      <section role="dialog" aria-modal="true" aria-labelledby="we-won-title" class="relative w-full max-w-lg bg-surface-container-lowest border border-outline-variant rounded-3xl p-gutter-xl flex flex-col items-center text-center gap-gutter-lg overflow-hidden">
+        <!-- Delicate, tasteful Sunrise Gold & Sage Green confetti shapes along the top edge -->
+        <svg viewBox="0 0 480 64" fill="none" aria-hidden="true" class="absolute top-0 left-0 w-full h-16 pointer-events-none">
+          <circle cx="54" cy="22" r="4" fill="#E69F45" opacity="0.65"></circle>
+          <circle cx="118" cy="14" r="2.5" fill="#4F7A65" opacity="0.55"></circle>
+          <rect x="164" y="26" width="7" height="7" rx="2" transform="rotate(24 164 26)" fill="#E69F45" opacity="0.45"></rect>
+          <path d="M84 44 Q90 36 96 44" stroke="#4F7A65" stroke-width="1.5" stroke-linecap="round" opacity="0.5"></path>
+          <circle cx="318" cy="18" r="3" fill="#4F7A65" opacity="0.55"></circle>
+          <rect x="362" y="24" width="6" height="6" rx="1.5" transform="rotate(-18 362 24)" fill="#E69F45" opacity="0.6"></rect>
+          <circle cx="424" cy="20" r="4" fill="#4F7A65" opacity="0.45"></circle>
+          <path d="M392 46 Q398 38 404 46" stroke="#E69F45" stroke-width="1.5" stroke-linecap="round" opacity="0.65"></path>
+        </svg>
+
+        <!-- 2. Hero Badge & Headline -->
+        <div class="flex flex-col items-center gap-gutter-sm pt-gutter-sm">
+          <!-- Soft Circular Sunrise Gold Tint Emblem -->
+          <div class="w-16 h-16 rounded-full bg-secondary-container border border-secondary flex items-center justify-center">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-on-secondary-container">
+              <path d="M7.5 14.5L12 19L20.5 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M14 2.5V5M23.5 6.5L21.5 8.5M4.5 6.5L6.5 8.5" stroke="#E69F45" stroke-width="1.75" stroke-linecap="round"></path>
+            </svg>
+          </div>
+
+          <h1 id="we-won-title" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface text-balance">We Won.</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-sm text-pretty">QuietRiver42 &amp; CalmCedar19 cleared all 8 steps together. No one had to do it alone.</p>
+        </div>
+
+        <!-- 3. Shared Milestone Summary Box -->
+        <div class="w-full rounded-2xl bg-surface border border-outline-variant p-gutter-md grid grid-cols-3 divide-x divide-outline-variant">
+          <div class="flex flex-col items-center gap-gutter-xs px-gutter-sm">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">4 Steps</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Your wins</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs px-gutter-sm">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">4 Steps</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Partner&#39;s wins</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs px-gutter-sm">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">5 Days</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Worked together</span>
+          </div>
+        </div>
+
+        <!-- 4. Gratitude Note Input -->
+        <div class="w-full flex flex-col items-start gap-gutter-xs text-left">
+          <label for="gratitude-note" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+            Leave an anonymous thank-you note for CalmCedar19 (optional)
+          </label>
+          <textarea id="gratitude-note" rows="2" placeholder="Thank you for checking in on me this week..." class="w-full rounded-xl bg-surface border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary resize-none"></textarea>
+        </div>
+
+        <!-- 5. Action Buttons -->
+        <div class="w-full flex flex-col gap-gutter-sm">
+          <!-- Primary Sage Green Pill Button -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-lowest">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Save to Wins Archive</span>
+          </button>
+
+          <!-- Secondary Bordered Pill Button -->
+          <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="w-full inline-flex items-center justify-center rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-lowest">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Start Round 2 Together</span>
+          </button>
+        </div>
+
+      </section>
+
+    </div>
+
+  </div>
+
+
+</body></html>

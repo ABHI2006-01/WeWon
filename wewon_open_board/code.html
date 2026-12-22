@@ -1,0 +1,514 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Board — WeWon</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-paper-off-white': '#FAF8F5',
+        'card-surface': '#FFFFFF',
+        'warm-stone-border': '#E8E4DC',
+        'deep-soft-charcoal': '#242926',
+        'muted-slate-gray': '#5E6862',
+        'muted-sage-green': '#4F7A65',
+        'muted-sage-tint': '#EEF4F0',
+        'warm-sunrise-gold': '#E69F45',
+        'warm-sunrise-tint': '#FDF6EB',
+        'muted-terracotta': '#C95D4E',
+        'muted-terracotta-tint': '#FFEDEA',
+        'primary': '#4F7A65',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF4F0',
+        'on-primary-container': '#244F3C',
+        'primary-hover': '#3C6753',
+        'secondary': '#E69F45',
+        'on-secondary': '#242926',
+        'secondary-container': '#FDF6EB',
+        'on-secondary-container': '#663E00',
+        'secondary-hover': '#C5832B',
+        'surface': '#FAF8F5',
+        'on-surface': '#242926',
+        'surface-container': '#F2F0ED',
+        'surface-container-lowest': '#FFFFFF',
+        'on-surface-variant': '#5E6862',
+        'outline': '#C8C6C4',
+        'outline-variant': '#E8E4DC',
+        'error': '#A03F32',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#621109',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Lora"', 'sans-serif'],
+        'headline': ['"Lora"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Top App Bar -->
+    <header class="w-full border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <!-- Left: WeWon Logo -->
+        <a href="#" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg shrink-0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-primary shrink-0">
+            <path d="M5 17C5 10.5 9.5 6 16 6C16 12.5 11.5 17 5 17Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M19 19C19 13.5 15.5 9.5 10 9.5C10 15 13.5 19 19 19Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M5 17L11 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">WeWon</span>
+        </a>
+
+        <!-- Center Navigation Tabs -->
+        <nav aria-label="Workspace" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#open-board" aria-current="page" class="inline-flex items-center py-gutter-xs border-b-2 border-primary text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Open Board</span>
+          </a>
+          <a href="#my-rooms" class="inline-flex items-center py-gutter-xs border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">My Rooms (1)</span>
+          </a>
+          <a href="#wins-archive" class="inline-flex items-center py-gutter-xs border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Wins Archive (3)</span>
+          </a>
+        </nav>
+
+        <!-- Right: Anonymous User Pill + Primary CTA -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <div class="inline-flex items-center gap-gutter-sm rounded-full bg-surface-container-lowest border border-outline-variant pl-gutter-xs pr-gutter-md py-gutter-xs">
+            <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="QuietRiver42 geometric avatar" class="w-7 h-7 rounded-full overflow-hidden border border-outline-variant bg-primary-container shrink-0">
+              <svg viewBox="0 0 28 28" class="w-full h-full" aria-hidden="true">
+                <rect width="28" height="28" fill="#EEF4F0"></rect>
+                <circle cx="11" cy="11" r="7" fill="#4F7A65" opacity="0.85"></circle>
+                <circle cx="19" cy="18" r="5" fill="#E69F45" opacity="0.75"></circle>
+              </svg>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">QuietRiver42</span>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">+ Post a Challenge</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- 2. Page Header -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Open Board</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Only short headlines appear here. Click a card to lock it and open a private 1-on-1 room.</p>
+      </section>
+
+      <!-- 3. Filter Bar -->
+      <section aria-label="Filter challenges" class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+        <!-- Left: Segmented Pill Toggle for Mode -->
+        <div role="group" aria-label="Filter by mode" class="inline-flex items-center rounded-full bg-surface-container border border-outline-variant p-gutter-xs self-start shrink-0">
+          <button type="button" data-mode-filter="all" aria-pressed="true" class="mode-toggle rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">All Modes</span>
+          </button>
+          <button type="button" data-mode-filter="healer" aria-pressed="false" class="mode-toggle rounded-full text-on-surface-variant border border-transparent px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Seeking Healer</span>
+          </button>
+          <button type="button" data-mode-filter="ally" aria-pressed="false" class="mode-toggle rounded-full text-on-surface-variant border border-transparent px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Seeking Ally</span>
+          </button>
+        </div>
+
+        <!-- Right: Scrollable Rounded-Full Tag Filter Chips -->
+        <div role="group" aria-label="Filter by topic" class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs lg:pb-0">
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-tag-filter="all" aria-pressed="true" type="button" class="tag-chip shrink-0 inline-flex items-center rounded-full bg-primary-container border border-primary text-on-primary-container px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">All</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-tag-filter="Stress" aria-pressed="false" type="button" class="tag-chip shrink-0 inline-flex items-center rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Stress</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-tag-filter="Career" aria-pressed="false" type="button" class="tag-chip shrink-0 inline-flex items-center rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Career</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-tag-filter="Study" aria-pressed="false" type="button" class="tag-chip shrink-0 inline-flex items-center rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Study</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-tag-filter="Overthinking" aria-pressed="false" type="button" class="tag-chip shrink-0 inline-flex items-center rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Overthinking</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-tag-filter="Habits" aria-pressed="false" type="button" class="tag-chip shrink-0 inline-flex items-center rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Habits</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-tag-filter="Loneliness" aria-pressed="false" type="button" class="tag-chip shrink-0 inline-flex items-center rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Loneliness</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. Challenge Card Grid (3-column responsive grid, 6 cards) -->
+      <section aria-label="Open challenges" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+        <!-- Card 1: CalmCedar19 (Seeking Ally) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-mode="ally" data-tags="Study,Overthinking" class="challenge-card h-full bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="CalmCedar19 geometric avatar" class="w-9 h-9 rounded-full overflow-hidden border border-outline-variant bg-secondary-container shrink-0">
+                  <svg viewBox="0 0 36 36" class="w-full h-full" aria-hidden="true">
+                    <rect width="36" height="36" fill="#FDF6EB"></rect>
+                    <path d="M7 29 L18 8 L29 29 Z" fill="#E69F45" opacity="0.85"></path>
+                    <circle cx="25" cy="12" r="5" fill="#4F7A65" opacity="0.8"></circle>
+                  </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">CalmCedar19</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">35m ago</span>
+                </div>
+              </div>
+              <span class="shrink-0 inline-flex items-center rounded-full bg-secondary-container border border-outline-variant text-on-secondary-container px-gutter-sm py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Seeking Ally</span>
+              </span>
+            </header>
+
+            <h2 data-design-text-token="body-lg" class="font-body text-body-lg font-medium text-on-surface text-pretty">Stuck procrastinating on my final year project and spiraling every night</h2>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span class="inline-flex items-center rounded-full bg-surface-container border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Study</span>
+              </span>
+              <span class="inline-flex items-center rounded-full bg-surface-container border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Overthinking</span>
+              </span>
+            </div>
+          </div>
+
+          <footer>
+            <button type="button" class="w-full inline-flex items-center justify-center rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Join &amp; Solve Together</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 2: SoftMoss88 (Seeking Healer) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-mode="healer" data-tags="Career,Stress" class="challenge-card h-full bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="SoftMoss88 geometric avatar" class="w-9 h-9 rounded-full overflow-hidden border border-outline-variant bg-primary-container shrink-0">
+                  <svg viewBox="0 0 36 36" class="w-full h-full" aria-hidden="true">
+                    <rect width="36" height="36" fill="#EEF4F0"></rect>
+                    <rect x="7" y="7" width="14" height="14" rx="4" fill="#4F7A65" opacity="0.85"></rect>
+                    <circle cx="24" cy="24" r="7" fill="#C95D4E" opacity="0.65"></circle>
+                  </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">SoftMoss88</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">2h ago</span>
+                </div>
+              </div>
+              <span class="shrink-0 inline-flex items-center rounded-full bg-primary-container border border-outline-variant text-on-primary-container px-gutter-sm py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Seeking Healer</span>
+              </span>
+            </header>
+
+            <h2 data-design-text-token="body-lg" class="font-body text-body-lg font-medium text-on-surface text-pretty">Feeling burnt out from job applications and losing confidence</h2>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span class="inline-flex items-center rounded-full bg-surface-container border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Career</span>
+              </span>
+              <span class="inline-flex items-center rounded-full bg-surface-container border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Stress</span>
+              </span>
+            </div>
+          </div>
+
+          <footer>
+            <button type="button" class="w-full inline-flex items-center justify-center rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Join &amp; Solve Together</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 3: SteadyOwl14 (Seeking Ally) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-mode="ally" data-tags="Habits,Stress" class="challenge-card h-full bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="SteadyOwl14 geometric avatar" class="w-9 h-9 rounded-full overflow-hidden border border-outline-variant bg-secondary-container shrink-0">
+                  <svg viewBox="0 0 36 36" class="w-full h-full" aria-hidden="true">
+                    <rect width="36" height="36" fill="#FDF6EB"></rect>
+                    <circle cx="18" cy="18" r="10" fill="#4F7A65" opacity="0.75"></circle>
+                    <circle cx="18" cy="18" r="5" fill="#FDF6EB"></circle>
+                  </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">SteadyOwl14</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">3h ago</span>
+                </div>
+              </div>
+              <span class="shrink-0 inline-flex items-center rounded-full bg-secondary-container border border-outline-variant text-on-secondary-container px-gutter-sm py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Seeking Ally</span>
+              </span>
+            </header>
+
+            <h2 data-design-text-token="body-lg" class="font-body text-body-lg font-medium text-on-surface text-pretty">Struggling to fix my sleep schedule and stay consistent</h2>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span class="inline-flex items-center rounded-full bg-surface-container border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Habits</span>
+              </span>
+              <span class="inline-flex items-center rounded-full bg-surface-container border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Stress</span>
+              </span>
+            </div>
+          </div>
+
+          <footer>
+            <button type="button" class="w-full inline-flex items-center justify-center rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Join &amp; Solve Together</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 4: GentleBrook07 (Seeking Healer) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-mode="healer" data-tags="Loneliness,Overthinking" class="challenge-card h-full bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="GentleBrook07 geometric avatar" class="w-9 h-9 rounded-full overflow-hidden border border-outline-variant bg-primary-container shrink-0">
+                  <svg viewBox="0 0 36 36" class="w-full h-full" aria-hidden="true">
+                    <rect width="36" height="36" fill="#EEF4F0"></rect>
+                    <path d="M4 22 Q18 8 32 22 L32 36 L4 36 Z" fill="#4F7A65" opacity="0.8"></path>
+                    <circle cx="24" cy="11" r="4" fill="#E69F45" opacity="0.85"></circle>
+                  </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">GentleBrook07</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">4h ago</span>
+                </div>
+              </div>
+              <span class="shrink-0 inline-flex items-center rounded-full bg-primary-container border border-outline-variant text-on-primary-container px-gutter-sm py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Seeking Healer</span>
+              </span>
+            </header>
+
+            <h2 data-design-text-token="body-lg" class="font-body text-body-lg font-medium text-on-surface text-pretty">Just moved to a new city and finding weekends unexpectedly quiet</h2>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span class="inline-flex items-center rounded-full bg-surface-container border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Loneliness</span>
+              </span>
+              <span class="inline-flex items-center rounded-full bg-surface-container border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Overthinking</span>
+              </span>
+            </div>
+          </div>
+
+          <footer>
+            <button type="button" class="w-full inline-flex items-center justify-center rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Join &amp; Solve Together</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 5: AmberReed31 (Seeking Ally) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-mode="ally" data-tags="Career,Overthinking" class="challenge-card h-full bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="AmberReed31 geometric avatar" class="w-9 h-9 rounded-full overflow-hidden border border-outline-variant bg-secondary-container shrink-0">
+                  <svg viewBox="0 0 36 36" class="w-full h-full" aria-hidden="true">
+                    <rect width="36" height="36" fill="#FDF6EB"></rect>
+                    <rect x="8" y="8" width="9" height="20" rx="4.5" fill="#E69F45" opacity="0.85"></rect>
+                    <rect x="20" y="13" width="9" height="15" rx="4.5" fill="#4F7A65" opacity="0.8"></rect>
+                  </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">AmberReed31</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">5h ago</span>
+                </div>
+              </div>
+              <span class="shrink-0 inline-flex items-center rounded-full bg-secondary-container border border-outline-variant text-on-secondary-container px-gutter-sm py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Seeking Ally</span>
+              </span>
+            </header>
+
+            <h2 data-design-text-token="body-lg" class="font-body text-body-lg font-medium text-on-surface text-pretty">Putting off a hard conversation with my manager about workload</h2>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span class="inline-flex items-center rounded-full bg-surface-container border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Career</span>
+              </span>
+              <span class="inline-flex items-center rounded-full bg-surface-container border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Overthinking</span>
+              </span>
+            </div>
+          </div>
+
+          <footer>
+            <button type="button" class="w-full inline-flex items-center justify-center rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Join &amp; Solve Together</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 6: QuietFern65 (Seeking Healer) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-mode="healer" data-tags="Study,Habits" class="challenge-card h-full bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="QuietFern65 geometric avatar" class="w-9 h-9 rounded-full overflow-hidden border border-outline-variant bg-primary-container shrink-0">
+                  <svg viewBox="0 0 36 36" class="w-full h-full" aria-hidden="true">
+                    <rect width="36" height="36" fill="#EEF4F0"></rect>
+                    <circle cx="18" cy="14" r="8" fill="#4F7A65" opacity="0.85"></circle>
+                    <path d="M8 30 C8 23 28 23 28 30 Z" fill="#E69F45" opacity="0.75"></path>
+                  </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">QuietFern65</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">6h ago</span>
+                </div>
+              </div>
+              <span class="shrink-0 inline-flex items-center rounded-full bg-primary-container border border-outline-variant text-on-primary-container px-gutter-sm py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Seeking Healer</span>
+              </span>
+            </header>
+
+            <h2 data-design-text-token="body-lg" class="font-body text-body-lg font-medium text-on-surface text-pretty">Falling behind on exam notes and unsure where to restart</h2>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span class="inline-flex items-center rounded-full bg-surface-container border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Study</span>
+              </span>
+              <span class="inline-flex items-center rounded-full bg-surface-container border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Habits</span>
+              </span>
+            </div>
+          </div>
+
+          <footer>
+            <button type="button" class="w-full inline-flex items-center justify-center rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Join &amp; Solve Together</span>
+            </button>
+          </footer>
+        </article>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      let activeMode = 'all';
+      let activeTag = 'all';
+
+      const modeButtons = document.querySelectorAll('.mode-toggle');
+      const tagButtons = document.querySelectorAll('.tag-chip');
+      const cards = document.querySelectorAll('.challenge-card');
+
+      function applyFilters() {
+        cards.forEach((card) => {
+          const cardMode = card.getAttribute('data-mode');
+          const cardTags = (card.getAttribute('data-tags') || '').split(',');
+          const matchesMode = activeMode === 'all' || cardMode === activeMode;
+          const matchesTag = activeTag === 'all' || cardTags.includes(activeTag);
+          card.hidden = !(matchesMode && matchesTag);
+        });
+      }
+
+      modeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeMode = btn.getAttribute('data-mode-filter');
+          modeButtons.forEach((b) => {
+            const isSelected = b === btn;
+            b.setAttribute('aria-pressed', String(isSelected));
+            b.className = isSelected
+              ? 'mode-toggle rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
+              : 'mode-toggle rounded-full text-on-surface-variant border border-transparent px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          });
+          applyFilters();
+        });
+      });
+
+      tagButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTag = btn.getAttribute('data-tag-filter');
+          tagButtons.forEach((b) => {
+            const isSelected = b === btn;
+            b.setAttribute('aria-pressed', String(isSelected));
+            b.className = isSelected
+              ? 'tag-chip shrink-0 inline-flex items-center rounded-full bg-primary-container border border-primary text-on-primary-container px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
+              : 'tag-chip shrink-0 inline-flex items-center rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          });
+          applyFilters();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -10,12 +11,14 @@ import {
   ShieldAlert,
   Sprout,
   Sun,
+  Trash2,
 } from "lucide-react";
 import { calmSpring, snappySpring } from "@/lib/motion";
 import type { CollaborationMode } from "@/types/database";
 import { AnonymousAvatar } from "@/components/anonymous-avatar";
 import { CrisisHelpModal } from "@/components/safety/CrisisHelpModal";
 import { ReportRoomModal } from "@/components/room/ReportRoomModal";
+import { DeleteRoomModal } from "@/components/room/DeleteRoomModal";
 import { Badge } from "@/components/ui/badge";
 import {
   DropdownMenu,
@@ -47,8 +50,10 @@ export function RoomHeader({
   totalCount,
   progressPercent,
 }: RoomHeaderProps) {
+  const router = useRouter();
   const [crisisOpen, setCrisisOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
 
   const isAlly = mode === "ally";
   const isComplete = totalCount > 0 && completedCount === totalCount;
@@ -235,6 +240,17 @@ export function RoomHeader({
                   <Flag className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
                   Report &amp; Close Room
                 </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  className="text-terracotta focus:bg-terracotta-tint focus:text-terracotta-deep"
+                  onSelect={(event) => {
+                    event.preventDefault();
+                    setDeleteOpen(true);
+                  }}
+                >
+                  <Trash2 className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
+                  Delete Room
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
@@ -247,6 +263,14 @@ export function RoomHeader({
         onOpenChange={setReportOpen}
         roomId={roomId}
         partnerAlias={partnerAlias}
+      />
+      <DeleteRoomModal
+        room={deleteOpen ? { id: roomId, partnerAlias } : null}
+        onClose={() => setDeleteOpen(false)}
+        onDeleted={() => {
+          router.push("/rooms");
+          router.refresh();
+        }}
       />
     </>
   );

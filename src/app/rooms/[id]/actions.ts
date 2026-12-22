@@ -142,23 +142,87 @@ export async function saveGratitudeNote(
     return { success: false, error: "Your session expired. Please log in." };
   }
 
-  const { error } = await supabase.from("gratitude_notes").upsert(
-    {
-      room_id: roomId,
-      author_id: user.id,
-      round_number: roundNumber,
-      note,
-    },
-    { onConflict: "room_id,author_id,round_number" }
-  );
+  const { error } = await supabase.rpc("save_win_gratitude_note", {
+    p_room_id: roomId,
+    p_round_number: roundNumber,
+    p_note: note,
+  });
 
   if (error) {
+    // Graceful fallback if migration 006 hasn't been applied yet.
+    if (error.message?.includes("save_win_gratitude_note")) {
+      const { error: fallbackError } = await supabase
+        .from("gratitude_notes")
+        .upsert(
+          {
+            room_id: roomId,
+            author_id: user.id,
+            round_number: roundNumber,
+            note,
+          },
+          { onConflict: "room_id,author_id,round_number" }
+        );
+
+      if (fallbackError) {
+        console.error("[WeWon saveGratitudeNote fallback error]", fallbackError);
+        return {
+          success: false,
+          error: "Could not save your gratitude note right now.",
+        };
+      }
+      revalidatePath("/wins");
+      return { success: true };
+    }
+
+    console.error("[WeWon saveGratitudeNote RPC error]", error);
     return {
       success: false,
       error: "Could not save your gratitude note right now.",
     };
   }
 
+  revalidatePath("/wins");
+  return { success: true };
+}
+
+export async function deleteRoom(
+  roomId: string
+): Promise<{ success: boolean; error?: string }> {
+  if (!isUuid(roomId)) {
+    return { success: false, error: "Invalid room." };
+  }
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
+
+  if (authError || !user) {
+    return { success: false, error: "Your session expired. Please log in." };
+  }
+
+  const { error } = await supabase.rpc("delete_room", {
+    p_room_id: roomId,
+  });
+
+  if (error) {
+    console.error("[WeWon deleteRoom RPC error]", error);
+    if (error.message?.includes("delete_room")) {
+      return {
+        success: false,
+        error:
+          "Run 006_room_delete_and_saved_wins.sql in the Supabase SQL Editor first to enable deleting rooms.",
+      };
+    }
+    return {
+      success: false,
+      error: "Could not delete this room right now. Please try again.",
+    };
+  }
+
+  revalidatePath("/board");
+  revalidatePath("/rooms");
   revalidatePath("/wins");
   return { success: true };
 }

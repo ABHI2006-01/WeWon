@@ -181,12 +181,25 @@ export function RoomWorkspace({
           }
         }
       )
+      .on(
+        "postgres_changes",
+        {
+          event: "DELETE",
+          schema: "public",
+          table: "rooms",
+          filter: `id=eq.${room.id}`,
+        },
+        () => {
+          router.push("/rooms");
+          router.refresh();
+        }
+      )
       .subscribe();
 
     return () => {
       void supabase.removeChannel(channel);
     };
-  }, [supabase, room.id, currentUserId]);
+  }, [supabase, room.id, currentUserId, router]);
 
   const currentRoundItems = useMemo(
     () => checklistItems.filter((item) => item.round_number === room.round_number),

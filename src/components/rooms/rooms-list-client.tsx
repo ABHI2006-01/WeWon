@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, MessageSquareText, Sprout, Sun } from "lucide-react";
+import { ArrowRight, MessageSquareText, Sprout, Sun, Trash2 } from "lucide-react";
 import { formatRelativeTime } from "@/lib/utils";
 import type {
   ActiveRoomSummary,
@@ -21,6 +22,7 @@ import {
   StaggerItem,
 } from "@/components/motion";
 import { WithdrawConfirmModal } from "@/components/board/withdraw-confirm-modal";
+import { DeleteRoomModal } from "@/components/room/DeleteRoomModal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -33,12 +35,19 @@ interface RoomsListClientProps {
 
 export function RoomsListClient({
   profile,
-  rooms,
+  rooms: initialRooms,
   initialOpenCards,
 }: RoomsListClientProps) {
+  const router = useRouter();
+  const [rooms, setRooms] = useState<ActiveRoomSummary[]>(initialRooms);
   const [openCards, setOpenCards] = useState<OpenBoardCard[]>(initialOpenCards);
   const [withdrawTarget, setWithdrawTarget] = useState<{
     id: string;
+    headline: string;
+  } | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<{
+    id: string;
+    partnerAlias: string;
     headline: string;
   } | null>(null);
 
@@ -172,10 +181,28 @@ export function RoomsListClient({
                         )}
                       </div>
 
-                      <div className="flex items-center justify-between gap-3 border-t border-warm-stone/80 pt-4">
-                        <span className="text-xs text-slate-muted">
-                          Private details unlocked inside
-                        </span>
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-warm-stone/80 pt-4">
+                        <Pressable>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            onClick={() =>
+                              setDeleteTarget({
+                                id: room.id,
+                                partnerAlias: room.partner_alias,
+                                headline: room.headline,
+                              })
+                            }
+                            className="text-terracotta hover:bg-terracotta-tint hover:text-terracotta-deep"
+                          >
+                            <Trash2
+                              className="h-3.5 w-3.5 stroke-[1.75]"
+                              aria-hidden="true"
+                            />
+                            Delete
+                          </Button>
+                        </Pressable>
                         <Pressable>
                           <Button asChild size="sm">
                             <Link href={`/rooms/${room.id}`}>
@@ -273,6 +300,15 @@ export function RoomsListClient({
         onWithdrawn={(cardId) =>
           setOpenCards((prev) => prev.filter((item) => item.id !== cardId))
         }
+      />
+
+      <DeleteRoomModal
+        room={deleteTarget}
+        onClose={() => setDeleteTarget(null)}
+        onDeleted={(roomId) => {
+          setRooms((prev) => prev.filter((item) => item.id !== roomId));
+          router.refresh();
+        }}
       />
     </div>
   );

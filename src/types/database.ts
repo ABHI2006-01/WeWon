@@ -102,6 +102,23 @@ export type GratitudeNoteRecord = {
   created_at: string;
 };
 
+export type SavedWinRecord = {
+  id: string;
+  user_id: string;
+  room_id: string | null;
+  round_number: number;
+  mode: CollaborationMode;
+  win_type: "shared" | "solo";
+  headline: string;
+  partner_alias: string;
+  partner_avatar_seed: string;
+  steps_completed: number;
+  my_note: string | null;
+  partner_note: string | null;
+  won_at: string;
+  created_at: string;
+};
+
 export type RoomWinState = {
   status: RoomStatus;
   round_number: number;
@@ -247,6 +264,30 @@ export type Database = {
         };
         Relationships: [];
       };
+      saved_wins: {
+        Row: SavedWinRecord;
+        Insert: {
+          id?: string;
+          user_id: string;
+          room_id?: string | null;
+          round_number?: number;
+          mode: CollaborationMode;
+          win_type: "shared" | "solo";
+          headline: string;
+          partner_alias: string;
+          partner_avatar_seed: string;
+          steps_completed?: number;
+          my_note?: string | null;
+          partner_note?: string | null;
+          won_at?: string;
+          created_at?: string;
+        };
+        Update: {
+          my_note?: string | null;
+          partner_note?: string | null;
+        };
+        Relationships: [];
+      };
       user_blocks: {
         Row: {
           id: string;
@@ -369,6 +410,20 @@ export type Database = {
           p_room_id: string;
         };
         Returns: boolean;
+      };
+      save_win_gratitude_note: {
+        Args: {
+          p_room_id: string;
+          p_round_number: number;
+          p_note: string;
+        };
+        Returns: undefined;
+      };
+      delete_room: {
+        Args: {
+          p_room_id: string;
+        };
+        Returns: Json;
       };
     };
     Enums: Record<string, never>;

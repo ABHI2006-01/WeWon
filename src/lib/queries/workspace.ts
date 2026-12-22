@@ -38,6 +38,22 @@ export async function getWorkspaceContext(
       .eq("status", "open"),
   ]);
 
+  if (roomsCountRes.error) {
+    console.error("[WeWon workspace] rooms count error:", {
+      code: roomsCountRes.error.code,
+      message: roomsCountRes.error.message,
+      hint: roomsCountRes.error.hint,
+    });
+  }
+
+  if (cardsCountRes.error) {
+    console.error("[WeWon workspace] open cards count error:", {
+      code: cardsCountRes.error.code,
+      message: cardsCountRes.error.message,
+      hint: cardsCountRes.error.hint,
+    });
+  }
+
   if (profileRes.error || !profileRes.data) {
     // Graceful fallback if migration 004 hasn't been applied yet.
     const fallbackRes = await supabase

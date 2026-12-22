@@ -98,17 +98,39 @@ export function AuthForm({
         });
 
         if (error) {
-          setFormError("Email or password did not match. Please try again.");
+          if (error.message.toLowerCase().includes("invalid login credentials")) {
+            setFormError("Email or password did not match. Please try again.");
+          } else {
+            setFormError(error.message);
+          }
           return;
         }
 
         router.push(safeNext);
         router.refresh();
       }
-    } catch {
-      setFormError(
-        "Unable to connect to authentication right now. Check your .env.local configuration and try again."
-      );
+    } catch (err) {
+      console.error("[WeWon auth error]", err);
+      const message = err instanceof Error ? err.message : "";
+      if (message.includes("NEXT_PUBLIC_SUPABASE_")) {
+        setFormError(
+          "Supabase environment variables were not loaded. Confirm .env.local is in the project root and restart npm run dev."
+        );
+      } else if (
+        message.toLowerCase().includes("failed to fetch") ||
+        message.toLowerCase().includes("networkerror") ||
+        message.toLowerCase().includes("load failed")
+      ) {
+        setFormError(
+          "Unable to reach Supabase Auth from your browser. Check your internet connection or any adblocker/firewall blocking supabase.co."
+        );
+      } else {
+        setFormError(
+          message
+            ? `Authentication error: ${message}`
+            : "Unable to connect to authentication right now. Check your .env.local configuration and try again."
+        );
+      }
     } finally {
       setIsSubmitting(false);
     }

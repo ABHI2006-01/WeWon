@@ -14,6 +14,8 @@ import { RoomWorkspace } from "@/components/room/RoomWorkspace";
 import { DisclaimerFooter } from "@/components/disclaimer-footer";
 import { Card } from "@/components/ui/card";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Private Room",
 };
@@ -49,6 +51,12 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
     .maybeSingle();
 
   if (roomRes.error) {
+    console.error("[WeWon /rooms/[id]] room query error:", {
+      roomId: id,
+      code: roomRes.error.code,
+      message: roomRes.error.message,
+      hint: roomRes.error.hint,
+    });
     roomErrMessage = roomRes.error.message ?? "";
     if (
       roomErrMessage.includes("last_nudged_at") ||
@@ -100,13 +108,35 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
         </div>
       );
     }
-    redirect("/board");
+
+    return (
+      <div className="flex min-h-screen flex-col bg-warm-paper text-charcoal">
+        <main className="mx-auto flex w-full max-w-2xl flex-1 items-center justify-center px-6 py-16">
+          <Card className="w-full p-8 text-center shadow-[0_14px_36px_-18px_rgba(79,122,101,0.14)]">
+            <h1 className="font-serif text-[26px] font-semibold leading-8 text-charcoal">
+              Could not open this room
+            </h1>
+            <p className="mt-3 text-sm leading-[21px] text-slate-muted">
+              Make sure you have run{" "}
+              <code className="rounded bg-surface-container px-1.5 py-0.5 font-mono text-xs text-charcoal">
+                supabase/migrations/005_fix_rooms_rls_and_joins.sql
+              </code>{" "}
+              in the Supabase SQL Editor, then refresh this page.
+            </p>
+          </Card>
+        </main>
+        <DisclaimerFooter />
+      </div>
+    );
   }
 
   if (
     !roomData ||
     (roomData.user_a_id !== userId && roomData.user_b_id !== userId)
   ) {
+    console.warn("[WeWon /rooms/[id]] room missing or caller not participant", {
+      roomId: id,
+    });
     redirect("/board");
   }
 
@@ -122,14 +152,14 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
           .select("id, alias, avatar_seed")
           .eq("id", partnerId)
           .maybeSingle<PeerIdentity>()
-      : Promise.resolve({ data: null }),
+      : Promise.resolve({ data: null, error: null }),
     typedRoom.card_id
       ? supabase
           .from("challenge_cards")
           .select("public_headline, private_details, tags")
           .eq("id", typedRoom.card_id)
           .maybeSingle()
-      : Promise.resolve({ data: null }),
+      : Promise.resolve({ data: null, error: null }),
     supabase
       .from("messages")
       .select("id, room_id, sender_id, content, created_at")
@@ -144,6 +174,19 @@ export default async function RoomDetailPage({ params }: RoomDetailPageProps) {
       .eq("round_number", typedRoom.round_number)
       .order("created_at", { ascending: true }),
   ]);
+
+  if (partnerRes.error) {
+    console.error("[WeWon /rooms/[id]] partner profile error:", partnerRes.error);
+  }
+  if (cardRes.error) {
+    console.error("[WeWon /rooms/[id]] linked challenge_cards error:", cardRes.error);
+  }
+  if (messagesRes.error) {
+    console.error("[WeWon /rooms/[id]] messages query error:", messagesRes.error);
+  }
+  if (checklistRes.error) {
+    console.error("[WeWon /rooms/[id]] checklist_items query error:", checklistRes.error);
+  }
 
   const partner: PeerIdentity = partnerRes.data ?? {
     id: partnerId ?? "deleted",

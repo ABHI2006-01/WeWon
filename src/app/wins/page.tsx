@@ -19,6 +19,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Wins Archive",
 };
@@ -54,7 +56,7 @@ export default async function WinsPage() {
   const supabase = await createClient();
   const userId = workspace.profile.id;
 
-  const { data: wonRooms } = await supabase
+  const { data: wonRooms, error: wonRoomsError } = await supabase
     .from("rooms")
     .select(
       "id, card_id, user_a_id, user_b_id, mode, status, round_number, last_activity_at, created_at"
@@ -62,6 +64,14 @@ export default async function WinsPage() {
     .in("status", ["won", "solo_won"])
     .or(`user_a_id.eq.${userId},user_b_id.eq.${userId}`)
     .order("last_activity_at", { ascending: false });
+
+  if (wonRoomsError) {
+    console.error("[WeWon /wins] won rooms query error:", {
+      code: wonRoomsError.code,
+      message: wonRoomsError.message,
+      hint: wonRoomsError.hint,
+    });
+  }
 
   const roomRows = wonRooms ?? [];
   const roomIds = roomRows.map((r) => r.id);

@@ -235,6 +235,12 @@ export async function joinChallengeCard(
   });
 
   if (error) {
+    console.error("[WeWon joinChallengeCard RPC error]", {
+      code: error.code,
+      message: error.message,
+      details: error.details,
+      hint: error.hint,
+    });
     const message = error.message ?? "";
     if (message.includes("ACTIVE_LIMIT_REACHED")) {
       return {
@@ -282,11 +288,34 @@ export async function joinChallengeCard(
     }
     return {
       success: false,
-      error: "Could not join this challenge right now. Please try again.",
+      error: message
+        ? `Could not join this challenge: ${message}`
+        : "Could not join this challenge right now. Please try again.",
     };
   }
 
-  const matchedRoomId = roomId as string;
+  // Handle scalar UUID string defensively in case an RPC proxy wraps it.
+  const rawRoomId =
+    typeof roomId === "string"
+      ? roomId
+      : Array.isArray(roomId) && typeof roomId[0] === "string"
+        ? roomId[0]
+        : typeof roomId === "object" &&
+            roomId !== null &&
+            "id" in roomId &&
+            typeof (roomId as { id: unknown }).id === "string"
+          ? (roomId as { id: string }).id
+          : "";
+
+  if (!isUuid(rawRoomId)) {
+    console.error("[WeWon joinChallengeCard invalid roomId]", roomId);
+    return {
+      success: false,
+      error: "Room was created, but its ID could not be read. Check My Rooms.",
+    };
+  }
+
+  const matchedRoomId = rawRoomId;
 
   // Fire alias-only match notification email safely (never breaks matching).
   try {

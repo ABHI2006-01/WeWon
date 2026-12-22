@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Open Board",
 };
@@ -54,6 +56,11 @@ export default async function BoardPage() {
     .order("created_at", { ascending: false });
 
   if (error) {
+    console.error("[WeWon /board] public_open_board_cards error:", {
+      code: error.code,
+      message: error.message,
+      hint: error.hint,
+    });
     return (
       <div className="flex min-h-screen flex-col bg-warm-paper text-charcoal">
         <main className="mx-auto flex w-full max-w-2xl flex-1 items-center justify-center px-6 py-16">

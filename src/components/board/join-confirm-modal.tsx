@@ -63,6 +63,7 @@ export function JoinConfirmModal({
 
       onClose();
       router.push(`/rooms/${result.roomId}`);
+      router.refresh();
     });
   }
 

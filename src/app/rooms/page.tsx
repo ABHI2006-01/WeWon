@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "My Rooms",
 };
@@ -56,6 +58,41 @@ export default async function RoomsPage() {
       .order("created_at", { ascending: false }),
   ]);
 
+  if (roomsRes.error) {
+    console.error("[WeWon /rooms] rooms query error:", {
+      code: roomsRes.error.code,
+      message: roomsRes.error.message,
+      hint: roomsRes.error.hint,
+    });
+    return (
+      <div className="flex min-h-screen flex-col bg-warm-paper text-charcoal">
+        <main className="mx-auto flex w-full max-w-2xl flex-1 items-center justify-center px-6 py-16">
+          <Card className="w-full p-8 text-center">
+            <h1 className="font-serif text-[26px] font-semibold leading-8 text-charcoal">
+              Could not load your rooms
+            </h1>
+            <p className="mt-3 text-sm leading-[21px] text-slate-muted">
+              Make sure you have run{" "}
+              <code className="rounded bg-surface-container px-1.5 py-0.5 font-mono text-xs text-charcoal">
+                supabase/migrations/005_fix_rooms_rls_and_joins.sql
+              </code>{" "}
+              in the Supabase SQL Editor, then refresh this page.
+            </p>
+          </Card>
+        </main>
+        <DisclaimerFooter />
+      </div>
+    );
+  }
+
+  if (openCardsRes.error) {
+    console.error("[WeWon /rooms] open cards query error:", {
+      code: openCardsRes.error.code,
+      message: openCardsRes.error.message,
+      hint: openCardsRes.error.hint,
+    });
+  }
+
   const rawRooms = roomsRes.data ?? [];
   const partnerIds = Array.from(
     new Set(
@@ -79,7 +116,7 @@ export default async function RoomsPage() {
           .from("profiles")
           .select("id, alias, avatar_seed")
           .in("id", partnerIds)
-      : Promise.resolve({ data: [] as PeerIdentity[] }),
+      : Promise.resolve({ data: [] as PeerIdentity[], error: null }),
     cardIds.length > 0
       ? supabase
           .from("challenge_cards")
@@ -87,8 +124,25 @@ export default async function RoomsPage() {
           .in("id", cardIds)
       : Promise.resolve({
           data: [] as { id: string; public_headline: string; tags: string[] }[],
+          error: null,
         }),
   ]);
+
+  if (partnersRes.error) {
+    console.error("[WeWon /rooms] partner profiles error:", {
+      code: partnersRes.error.code,
+      message: partnersRes.error.message,
+      hint: partnersRes.error.hint,
+    });
+  }
+
+  if (cardsRes.error) {
+    console.error("[WeWon /rooms] linked challenge_cards error:", {
+      code: cardsRes.error.code,
+      message: cardsRes.error.message,
+      hint: cardsRes.error.hint,
+    });
+  }
 
   const partnerMap = new Map(
     (partnersRes.data ?? []).map((p) => [p.id, p])
